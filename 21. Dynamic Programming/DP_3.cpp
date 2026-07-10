@@ -2,7 +2,54 @@
 #include<vector>
 using namespace std;
 
-/* 1) House Robber */
+/* 2) House Robber - II
+int rob(vector<int>&nums){
+    int n =nums.size();
+    if (n==1){
+        return nums[0];
+    }
+    if (n == 2){
+        return max(nums[0],nums[1]);
+    }
+
+    vector<int>dp1(3);
+    dp1[0]=0;
+    dp1[1]=nums[0];
+    dp1[2]=max(nums[0],nums[1]);
+
+    for (int i = 2; i < n-1; i++){
+        dp1[0]=dp1[1];
+        dp1[1]=dp1[2];
+        dp1[2]=max(nums[i]+dp1[0],dp1[1]);
+    }
+
+    int result1= dp1[2];
+    
+    vector<int>dp2(3);
+    dp2[0]=0;
+    dp2[1]=nums[1];
+    dp2[2]=max(nums[1],nums[2]);
+
+    for (int i = 3; i < n; i++){
+        dp2[0]=dp2[1];
+        dp2[1]=dp2[2];
+        dp2[2]=max(nums[i]+dp2[0],dp2[1]);
+    }
+    
+    int result2= dp2[2];
+    
+    return max(result1,result2);
+    
+}
+int main(){
+    vector<int>house ={2,3,2};
+    cout<<rob(house)<<endl;
+    vector<int>house1 {1,2,1,1};
+    cout<<rob(house1);
+}
+*/
+
+/* 1) House Robber - I
 int rob(vector<int> &nums){
     int n = nums.size();
 
@@ -34,6 +81,7 @@ int main(){
     vector<int>house1 ={1,7,2,3,1,9};
     cout<<rob(house1);
 }
+*/
 
 /* Bottom Appraoch 
 int rob(vector<int> &nums){
